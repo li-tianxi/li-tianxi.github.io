@@ -1,0 +1,1258 @@
+<title>Thong Thai</title>
+<meta name="description" content="Thong Thai — cuisine de rue thaïlandaise faite maison, 9 rue Brey, Paris 17e. Sur place, à emporter, ou en traiteur pour vos événements.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600;700&family=Caveat:wght@600;700&family=Work+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500&display=swap">
+<style>
+  :root{
+    --bg:#15100d;
+    --bg-raised:#1f1712;
+    --bg-raised-2:#241a14;
+    --bg-wood:#241811;
+    --line:#3c2c20;
+    --line-soft:#2c211a;
+    --text:#f4ece0;
+    --text-dim:#cabaa8;
+    --text-faint:#8f7f70;
+    --pink:#ff3d8f;
+    --pink-dim:#ff3d8f99;
+    --green:#43e88a;
+    --green-dim:#43e88a99;
+    --amber:#ffb238;
+    --ok:#43e88a;
+    --warn:#ffb238;
+    --info:#6fb1ff;
+    --danger:#ff5a5a;
+    --radius:16px;
+    --radius-sm:10px;
+    --shadow: 0 24px 60px -28px rgba(0,0,0,.7);
+    --font-display:'Mitr','Noto Sans Thai',system-ui,sans-serif;
+    --font-script:'Caveat',cursive;
+    --font-body:'Work Sans',system-ui,-apple-system,sans-serif;
+    --maxw:1140px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:auto;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--font-body);
+    font-size:16px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{
+    font-family:var(--font-display);
+    font-weight:600;
+    text-wrap:balance;
+    margin:0;
+    color:var(--text);
+  }
+  p{margin:0;}
+  a{color:inherit;}
+  ul{margin:0;padding:0;list-style:none;}
+  button{font-family:inherit;}
+  img{max-width:100%;}
+  ::selection{background:var(--pink);color:#1a0d12;}
+
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px;}
+
+  /* background texture: faint wood slats + vignette, present behind everything */
+  body{
+    background-image:
+      radial-gradient(1100px 620px at 50% -8%, rgba(255,61,143,.10), transparent 60%),
+      radial-gradient(900px 520px at 100% 8%, rgba(67,232,138,.07), transparent 55%),
+      repeating-linear-gradient(90deg, rgba(255,255,255,.014) 0 2px, transparent 2px 46px);
+    background-attachment:fixed;
+  }
+
+  /* ---------- Header / nav ---------- */
+  header.site{
+    position:sticky;top:0;z-index:40;
+    background:rgba(21,16,13,.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line-soft);
+  }
+  .nav-inner{
+    display:flex;align-items:center;justify-content:space-between;gap:20px;
+    padding:14px 24px;
+    max-width:var(--maxw);margin:0 auto;
+  }
+  .brand{
+    display:flex;align-items:baseline;gap:9px;
+    font-family:var(--font-display);font-weight:700;
+    font-size:1.35rem;letter-spacing:.02em;
+    text-decoration:none;white-space:nowrap;
+  }
+  .brand .th{color:var(--pink);text-shadow:0 0 18px rgba(255,61,143,.55);}
+  .brand .ai{color:var(--green);text-shadow:0 0 18px rgba(67,232,138,.5);}
+  .brand small{font-family:var(--font-script);font-weight:600;font-size:1rem;color:var(--text-dim);}
+
+  nav.main{display:flex;flex-wrap:wrap;gap:4px;}
+  .nav-link{
+    font-size:.86rem;font-weight:600;letter-spacing:.02em;text-transform:uppercase;
+    color:var(--text-dim);text-decoration:none;
+    padding:9px 13px;border-radius:999px;border:1px solid transparent;
+    transition:color .15s, border-color .15s, background .15s;
+  }
+  .nav-link:hover{color:var(--text);}
+  .nav-link[aria-current="page"]{
+    color:var(--text);border-color:var(--line);background:var(--bg-raised);
+  }
+  .nav-link[aria-current="page"]::after{content:"";}
+  .nav-cta{
+    background:var(--pink);color:#1a0d12;font-weight:700;
+  }
+  .nav-cta:hover{color:#1a0d12;}
+
+  /* ---------- generic building blocks ---------- */
+  .page{padding:64px 0 0;}
+  .eyebrow{
+    font-family:var(--font-script);font-size:1.35rem;font-weight:700;
+    color:var(--green);margin:0 0 2px;
+  }
+  .section-head{max-width:640px;margin:0 0 40px;}
+  .section-head h2{font-size:clamp(1.8rem,3.4vw,2.5rem);}
+  .section-head p{color:var(--text-dim);margin-top:12px;font-size:1.02rem;}
+
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:var(--font-body);font-weight:700;font-size:.95rem;
+    padding:13px 24px;border-radius:999px;border:1px solid transparent;
+    cursor:pointer;text-decoration:none;transition:transform .12s,box-shadow .12s,background .15s;
+  }
+  .btn:active{transform:translateY(1px);}
+  .btn-pink{background:var(--pink);color:#1a0d12;box-shadow:0 0 0 rgba(255,61,143,0);}
+  .btn-pink:hover{box-shadow:0 8px 30px -8px rgba(255,61,143,.65);}
+  .btn-outline{background:transparent;color:var(--text);border-color:var(--line);}
+  .btn-outline:hover{border-color:var(--green);color:var(--green);}
+  .btn-green{background:var(--green);color:#0e2015;}
+  .btn-green:hover{box-shadow:0 8px 30px -8px rgba(67,232,138,.6);}
+  .btn[disabled]{opacity:.5;cursor:not-allowed;}
+
+  .card{
+    background:var(--bg-raised);
+    border:1px solid var(--line-soft);
+    border-radius:var(--radius);
+    padding:26px;
+  }
+
+  .icon{width:1.1em;height:1.1em;stroke:currentColor;fill:none;stroke-width:1.8;vertical-align:-.2em;flex-shrink:0;}
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative;overflow:hidden;padding-bottom:56px;}
+  .hero-glow{
+    position:absolute;inset:-20% -10% auto -10%;height:520px;
+    background:
+      radial-gradient(420px 260px at 30% 30%, rgba(255,61,143,.35), transparent 70%),
+      radial-gradient(360px 260px at 75% 20%, rgba(67,232,138,.28), transparent 70%),
+      radial-gradient(320px 220px at 55% 55%, rgba(255,178,56,.18), transparent 70%);
+    filter:blur(10px);pointer-events:none;z-index:0;
+  }
+  .hero-grid{
+    position:relative;z-index:1;
+    display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;
+  }
+  .hero h1{
+    font-size:clamp(2.6rem,6vw,4.4rem);line-height:.98;
+    color:var(--text);
+  }
+  .hero h1 .glow-pink{color:var(--pink);text-shadow:0 0 30px rgba(255,61,143,.55),0 0 70px rgba(255,61,143,.25);}
+  .hero h1 .glow-green{color:var(--green);text-shadow:0 0 30px rgba(67,232,138,.5),0 0 70px rgba(67,232,138,.22);}
+  .hero .tagline{
+    font-family:var(--font-script);font-size:1.6rem;color:var(--amber);
+    margin-top:10px;text-shadow:0 0 22px rgba(255,178,56,.4);
+  }
+  .hero p.lede{color:var(--text-dim);font-size:1.08rem;max-width:46ch;margin-top:18px;}
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px;}
+  .hero-facts{
+    display:flex;gap:22px;flex-wrap:wrap;margin-top:34px;
+    padding-top:22px;border-top:1px solid var(--line-soft);
+  }
+  .hero-fact{display:flex;align-items:center;gap:8px;font-size:.9rem;color:var(--text-dim);}
+  .hero-fact .icon{color:var(--green);}
+
+  .hero-art{position:relative;aspect-ratio:1/1.05;display:flex;align-items:center;justify-content:center;}
+  .lamp{
+    position:absolute;top:-6%;left:50%;transform:translateX(-50%);
+    width:150px;height:80px;border-radius:0 0 999px 999px/0 0 999px 999px;
+    background:radial-gradient(circle at 50% 0%, rgba(255,204,120,.9), rgba(255,178,56,.15) 70%, transparent 75%);
+    filter:blur(2px);
+  }
+  .sign-panel{
+    position:relative;width:100%;background:var(--bg-wood);
+    border:1px solid var(--line);border-radius:20px;
+    padding:34px 26px 30px;box-shadow:var(--shadow);
+    background-image:repeating-linear-gradient(180deg, rgba(255,255,255,.02) 0 3px, transparent 3px 34px);
+  }
+  .sign-thai{
+    text-align:center;font-family:var(--font-display);font-weight:700;
+    font-size:2.6rem;color:var(--pink);text-shadow:0 0 24px rgba(255,61,143,.6);
+    margin-bottom:2px;
+  }
+  .sign-panel .sign-sub{
+    text-align:center;font-family:var(--font-display);font-weight:600;
+    letter-spacing:.14em;text-transform:uppercase;color:var(--green);
+    text-shadow:0 0 18px rgba(67,232,138,.5);font-size:1rem;margin-top:6px;
+  }
+  .sign-panel .sign-sub2{
+    text-align:center;color:var(--text-faint);letter-spacing:.18em;
+    text-transform:uppercase;font-size:.72rem;margin-top:10px;
+  }
+  .tuktuk{display:block;margin:26px auto 0;color:var(--amber);filter:drop-shadow(0 0 10px rgba(255,178,56,.45));}
+  .stat18{
+    position:absolute;bottom:-18px;right:-14px;
+    background:var(--bg-raised);border:1px solid var(--line);border-radius:14px;
+    padding:14px 18px;text-align:center;box-shadow:var(--shadow);
+  }
+  .stat18 b{display:block;font-family:var(--font-display);font-size:1.9rem;color:var(--pink);line-height:1;}
+  .stat18 span{display:block;font-size:.68rem;color:var(--text-faint);letter-spacing:.08em;text-transform:uppercase;margin-top:4px;}
+
+  /* ---------- Présentation ---------- */
+  .pres-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start;margin-bottom:56px;}
+  .pres-grid h3{font-size:1.15rem;margin-bottom:10px;color:var(--green);}
+  .pres-grid p{color:var(--text-dim);}
+  .pres-grid .card + .card{margin-top:18px;}
+
+  .chef-card{display:flex;gap:18px;align-items:flex-start;}
+  .chef-avatar{
+    width:56px;height:56px;border-radius:50%;flex-shrink:0;
+    background:conic-gradient(from 200deg, var(--pink), var(--amber), var(--green), var(--pink));
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--font-display);font-weight:700;color:#1a0d12;font-size:1.2rem;
+  }
+
+  .engage-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+  .engage-card{text-align:center;padding:24px 16px;}
+  .engage-card .icon-wrap{
+    width:48px;height:48px;margin:0 auto 14px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    background:var(--bg-raised-2);border:1px solid var(--line);color:var(--pink);
+  }
+  .engage-card h4{font-size:.95rem;margin-bottom:6px;}
+  .engage-card p{font-size:.85rem;color:var(--text-faint);}
+
+  /* ---------- Menu ---------- */
+  .board{
+    background:var(--bg-wood);border:1px solid var(--line);border-radius:var(--radius);
+    padding:30px 24px;margin-bottom:56px;
+    background-image:repeating-linear-gradient(90deg, rgba(255,255,255,.015) 0 2px, transparent 2px 40px);
+  }
+  .board-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:22px;}
+  .board-head h3{
+    font-size:.95rem;letter-spacing:.16em;text-transform:uppercase;color:var(--amber);
+  }
+  .board-head span{font-size:.8rem;color:var(--text-faint);}
+  .signature-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;}
+  .dish{
+    background:var(--bg-raised);border:1px solid var(--line-soft);border-radius:var(--radius-sm);
+    padding:18px 14px;text-align:center;position:relative;
+  }
+  .dish-num{
+    width:30px;height:30px;border-radius:50%;margin:0 auto 12px;
+    display:flex;align-items:center;justify-content:center;
+    border:2px solid var(--pink);color:var(--pink);
+    font-family:var(--font-display);font-weight:700;font-size:.9rem;
+    text-shadow:0 0 10px rgba(255,61,143,.5);
+  }
+  .dish h4{font-size:.98rem;margin-bottom:2px;}
+  .dish .thai{display:block;font-size:.78rem;color:var(--green);margin-bottom:8px;}
+  .dish p{font-size:.78rem;color:var(--text-faint);line-height:1.45;min-height:3.6em;}
+  .dish .price{
+    display:block;margin-top:10px;font-family:var(--font-display);font-weight:600;
+    font-size:1.05rem;color:var(--text);font-variant-numeric:tabular-nums;
+  }
+  .chilis{display:flex;justify-content:center;gap:3px;margin-top:6px;}
+  .chilis .icon{width:.7em;height:.7em;color:var(--danger);}
+  .chilis .icon.off{color:var(--line);}
+
+  .cat-block{margin-bottom:44px;}
+  .cat-block h3{
+    font-size:1.15rem;color:var(--green);margin-bottom:16px;
+    display:flex;align-items:center;gap:10px;
+  }
+  .cat-block h3::after{content:"";flex:1;height:1px;background:var(--line);}
+  .menu-row{
+    display:flex;justify-content:space-between;gap:20px;
+    padding:16px 0;border-bottom:1px solid var(--line-soft);
+  }
+  .menu-row:last-child{border-bottom:none;}
+  .menu-row .name{font-weight:600;font-size:1rem;}
+  .menu-row .thai-sm{color:var(--text-faint);font-size:.82rem;margin-left:8px;}
+  .menu-row .desc{color:var(--text-dim);font-size:.87rem;margin-top:4px;max-width:52ch;}
+  .menu-row .price{
+    font-family:var(--font-display);font-weight:600;white-space:nowrap;
+    font-variant-numeric:tabular-nums;align-self:flex-start;
+  }
+  .allergen-note{
+    display:flex;gap:10px;align-items:flex-start;color:var(--text-faint);font-size:.85rem;
+    border-top:1px dashed var(--line);padding-top:22px;margin-top:8px;
+  }
+
+  /* ---------- Traiteur ---------- */
+  .traiteur-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:40px;}
+  .traiteur-grid .card h3{display:flex;align-items:center;gap:10px;font-size:1.15rem;margin-bottom:10px;}
+  .traiteur-grid .card h3 .icon{color:var(--pink);width:1.3em;height:1.3em;}
+  .traiteur-grid .card p{color:var(--text-dim);font-size:.92rem;margin-bottom:12px;}
+  .traiteur-grid ul{display:flex;flex-direction:column;gap:8px;}
+  .traiteur-grid li{font-size:.88rem;color:var(--text-dim);display:flex;gap:8px;}
+  .traiteur-grid li .icon{color:var(--green);width:1em;height:1em;margin-top:.2em;flex-shrink:0;}
+
+  .cred-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:44px;}
+  .cred{
+    background:var(--bg-raised);border:1px solid var(--line-soft);border-radius:var(--radius-sm);
+    padding:18px;text-align:center;
+  }
+  .cred .icon{width:26px;height:26px;color:var(--amber);margin-bottom:10px;}
+  .cred p{font-size:.82rem;color:var(--text-dim);}
+
+  .cta-band{
+    background:var(--bg-wood);border:1px solid var(--line);border-radius:var(--radius);
+    padding:32px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;
+  }
+  .cta-band h3{font-size:1.3rem;}
+  .cta-band p{color:var(--text-dim);margin-top:6px;font-size:.92rem;}
+
+  /* ---------- Forms ---------- */
+  form.formcard{max-width:680px;}
+  .field{margin-bottom:18px;}
+  .field label{display:block;font-size:.82rem;font-weight:600;letter-spacing:.02em;color:var(--text-dim);margin-bottom:7px;}
+  .field .req{color:var(--pink);}
+  .field input[type=text],
+  .field input[type=email],
+  .field input[type=tel],
+  .field input[type=date],
+  .field input[type=number],
+  .field select,
+  .field textarea{
+    width:100%;background:var(--bg);border:1px solid var(--line);border-radius:var(--radius-sm);
+    padding:12px 14px;color:var(--text);font-family:var(--font-body);font-size:.95rem;
+  }
+  .field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--green);outline-offset:1px;border-color:var(--green);}
+  .field textarea{resize:vertical;min-height:100px;}
+  .radio-group{display:flex;gap:12px;flex-wrap:wrap;}
+  .radio-pill{
+    border:1px solid var(--line);border-radius:999px;padding:10px 18px;font-size:.88rem;cursor:pointer;
+    color:var(--text-dim);display:flex;align-items:center;gap:8px;
+  }
+  .radio-pill input{accent-color:var(--green);}
+  .radio-pill:has(input:checked){border-color:var(--green);color:var(--text);background:rgba(67,232,138,.08);}
+  .row-2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .form-msg{margin-top:14px;font-size:.88rem;}
+  .form-msg.ok{color:var(--green);}
+  .form-msg.err{color:var(--danger);}
+  .success-box{
+    text-align:center;padding:48px 24px;max-width:520px;
+  }
+  .success-box .icon{width:52px;height:52px;color:var(--green);margin-bottom:16px;}
+  .success-box h3{font-size:1.4rem;margin-bottom:10px;}
+  .success-box p{color:var(--text-dim);}
+
+  /* ---------- Contact ---------- */
+  .contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:36px;align-items:start;}
+  .contact-card{margin-bottom:16px;}
+  .contact-card h4{display:flex;align-items:center;gap:10px;font-size:1rem;margin-bottom:8px;}
+  .contact-card h4 .icon{color:var(--pink);}
+  .contact-card p{color:var(--text-dim);font-size:.92rem;}
+  .contact-card a.maplink{color:var(--green);font-weight:600;font-size:.88rem;display:inline-block;margin-top:8px;text-decoration:none;}
+  .contact-card a.maplink:hover{text-decoration:underline;}
+  .hours-table{width:100%;border-collapse:collapse;font-size:.9rem;}
+  .hours-table td{padding:6px 0;color:var(--text-dim);}
+  .hours-table td:last-child{text-align:right;color:var(--text);font-variant-numeric:tabular-nums;}
+
+  /* ---------- Footer ---------- */
+  footer{
+    margin-top:80px;background:var(--bg-wood);border-top:1px solid var(--line);
+    padding:48px 0 26px;
+  }
+  .footer-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:32px;margin-bottom:34px;}
+  .footer-grid h5{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text-faint);margin-bottom:14px;}
+  .footer-grid ul{display:flex;flex-direction:column;gap:9px;}
+  .footer-grid a{color:var(--text-dim);text-decoration:none;font-size:.9rem;}
+  .footer-grid a:hover{color:var(--green);}
+  .footer-brand p{color:var(--text-faint);font-size:.88rem;margin-top:10px;max-width:34ch;}
+  .footer-bottom{
+    border-top:1px solid var(--line);padding-top:20px;
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
+    font-size:.8rem;color:var(--text-faint);
+  }
+  .footer-bottom a{color:var(--text-faint);text-decoration:none;}
+  .footer-bottom a:hover{color:var(--pink);}
+
+  /* ---------- Back office ---------- */
+  .bo-note{
+    display:flex;gap:10px;align-items:flex-start;background:var(--bg-raised);border:1px solid var(--line-soft);
+    border-radius:var(--radius-sm);padding:16px 18px;margin-bottom:34px;color:var(--text-dim);font-size:.88rem;
+  }
+  .bo-note .icon{color:var(--info);width:1.3em;height:1.3em;flex-shrink:0;margin-top:.1em;}
+  .bo-table{width:100%;border-collapse:collapse;}
+  .bo-table th{
+    text-align:left;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--text-faint);
+    padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap;
+  }
+  .bo-table td{padding:12px;border-bottom:1px solid var(--line-soft);font-size:.88rem;vertical-align:top;}
+  .table-wrap{overflow-x:auto;margin-bottom:50px;}
+  .pill{
+    display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;font-size:.76rem;font-weight:600;
+  }
+  .pill.nouveau{background:rgba(255,178,56,.14);color:var(--warn);}
+  .pill.contacte{background:rgba(111,177,255,.14);color:var(--info);}
+  .pill.confirme{background:rgba(67,232,138,.14);color:var(--ok);}
+  .pill.annule{background:rgba(255,90,90,.14);color:var(--danger);}
+  .bo-select{
+    background:var(--bg);border:1px solid var(--line);border-radius:8px;color:var(--text);
+    font-size:.82rem;padding:6px 8px;
+  }
+  .bo-notes{
+    background:var(--bg);border:1px solid var(--line);border-radius:8px;color:var(--text);
+    font-size:.82rem;padding:6px 8px;width:180px;min-height:44px;resize:vertical;
+  }
+  .bo-empty{color:var(--text-faint);font-size:.9rem;padding:20px 0;}
+  .bo-mini{background:transparent;border:1px solid var(--line);color:var(--text-dim);border-radius:8px;padding:5px 10px;font-size:.78rem;cursor:pointer;}
+  .bo-mini:hover{border-color:var(--pink);color:var(--pink);}
+
+  @media (max-width:880px){
+    nav.main{display:none;}
+    .hero-grid{grid-template-columns:1fr;}
+    .hero-art{order:-1;max-width:340px;margin:0 auto;}
+    .pres-grid{grid-template-columns:1fr;}
+    .engage-grid{grid-template-columns:repeat(2,1fr);}
+    .signature-grid{grid-template-columns:repeat(2,1fr);}
+    .cred-row{grid-template-columns:repeat(2,1fr);}
+    .traiteur-grid{grid-template-columns:1fr;}
+    .contact-grid{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:1fr;}
+    .row-2{grid-template-columns:1fr;}
+  }
+  @media (prefers-reduced-motion:no-preference){
+    .brand .th,.brand .ai{animation:flicker 6s ease-in-out infinite;}
+  }
+  @keyframes flicker{
+    0%,92%,100%{opacity:1;}
+    93%{opacity:.75;}
+    95%{opacity:1;}
+    96%{opacity:.6;}
+    97%{opacity:1;}
+  }
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="ic-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></symbol>
+  <symbol id="ic-bag" viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></symbol>
+  <symbol id="ic-leaf" viewBox="0 0 24 24"><path d="M4 20c8 0 16-6 16-16C10 4 4 12 4 20Z"/><path d="M5 19c4-4 8-7 13-10"/></symbol>
+  <symbol id="ic-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 5-3.5 7.5-7 9-3.5-1.5-7-4-7-9V6l7-3Z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="ic-bowl" viewBox="0 0 24 24"><path d="M3 11h18a9 9 0 0 1-18 0Z"/><path d="M8 11c0-3 1.5-6 4-7 2.5 1 4 4 4 7"/></symbol>
+  <symbol id="ic-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+  <symbol id="ic-truck" viewBox="0 0 24 24"><path d="M3 7h11v9H3z"/><path d="M14 11h4l3 3v2h-7z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17.5" cy="18" r="1.6"/></symbol>
+  <symbol id="ic-briefcase" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="11" rx="2"/><path d="M8 8V6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></symbol>
+  <symbol id="ic-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M2 20c0-3.5 3-6 7-6s7 2.5 7 6"/><circle cx="17.5" cy="9" r="2.4"/><path d="M15.5 14.2c2.6.4 4.5 2.3 5 5.8"/></symbol>
+  <symbol id="ic-building" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M8 7h2M14 7h2M8 11h2M14 11h2M8 15h2M14 15h2"/></symbol>
+  <symbol id="ic-send" viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-3-7-7-1Z"/></symbol>
+  <symbol id="ic-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9"/></symbol>
+  <symbol id="ic-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 11h1.5v6"/></symbol>
+  <symbol id="ic-chili" viewBox="0 0 24 24"><path d="M6 4c3 0 4 2 4 2s6-1 9 3-2 11-9 11c-4 0-7-3-7-7 0-3 1.5-5.5 3-7-1-1-2-1-3-1"/></symbol>
+  <symbol id="ic-star" viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.2.7-4.6 4.2 1.2 6.1L12 16.8l-5.4 2.8 1.2-6.1L3.2 9.3l6.2-.7L12 3Z"/></symbol>
+  <symbol id="ic-scooter" viewBox="0 0 24 24"><circle cx="6" cy="18" r="2.4"/><circle cx="18" cy="18" r="2.4"/><path d="M6 18h4l3-7h3M13 11l3 3h2M9 6h3"/></symbol>
+</svg>
+
+<header class="site">
+  <div class="nav-inner">
+    <a href="#accueil" class="brand">
+      <span class="th">Thong</span><span class="ai">Thai</span>
+      <small>ทองไทย</small>
+    </a>
+    <nav class="main" aria-label="Navigation principale">
+      <a href="#accueil" class="nav-link" data-target="accueil">Accueil</a>
+      <a href="#presentation" class="nav-link" data-target="presentation">Présentation</a>
+      <a href="#menu" class="nav-link" data-target="menu">Menu</a>
+      <a href="#traiteur" class="nav-link" data-target="traiteur">Traiteur</a>
+      <a href="#commande" class="nav-link" data-target="commande">Commander</a>
+      <a href="#contact" class="nav-link nav-cta" data-target="contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ================= ACCUEIL ================= -->
+  <section id="accueil" class="page">
+    <div class="hero">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow">สวัสดี — Sawasdee</p>
+          <h1><span class="glow-pink">Thong</span> <span class="glow-green">Thai</span></h1>
+          <p class="tagline">Thai street food, fait maison</p>
+          <p class="lede">Un comptoir de 18&nbsp;m² au cœur du 17<sup>e</sup>, où chaque plat est cuisiné à la commande — comme sur les marchés de rue en Thaïlande. Nouilles qui sautent dans le wok, pâtes de curry maison, herbes fraîches : rien n'est préparé à l'avance.</p>
+          <div class="hero-actions">
+            <a href="#menu" class="btn btn-pink">Voir le menu</a>
+            <a href="#contact" class="btn btn-outline">Nous trouver</a>
+          </div>
+          <div class="hero-facts">
+            <span class="hero-fact"><svg class="icon"><use href="#ic-pin"/></svg>9 rue Brey, 75017 Paris</span>
+            <span class="hero-fact"><svg class="icon"><use href="#ic-bag"/></svg>Sur place &amp; à emporter</span>
+            <span class="hero-fact"><svg class="icon"><use href="#ic-leaf"/></svg>100&nbsp;% fait maison</span>
+          </div>
+        </div>
+        <div class="hero-art">
+          <div class="lamp" aria-hidden="true"></div>
+          <div class="sign-panel">
+            <p class="sign-thai">สวัสดี</p>
+            <p class="sign-sub">Thong Thai</p>
+            <p class="sign-sub2">Thai Street Food</p>
+            <svg class="tuktuk" width="120" height="70" viewBox="0 0 120 70" aria-hidden="true">
+              <path d="M14 50 h6 l6 -22 h20 l10 22 h30" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M20 28 h20 l4 10 h-28 Z" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linejoin="round"/>
+              <path d="M56 50 h20 l-4 -14 h-10" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linejoin="round"/>
+              <circle cx="26" cy="54" r="7" stroke="currentColor" stroke-width="2.4" fill="none"/>
+              <circle cx="70" cy="54" r="7" stroke="currentColor" stroke-width="2.4" fill="none"/>
+              <circle cx="96" cy="54" r="7" stroke="currentColor" stroke-width="2.4" fill="none"/>
+            </svg>
+            <div class="stat18">
+              <b>18m²</b>
+              <span>de comptoir</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PRÉSENTATION ================= -->
+  <section id="presentation" class="page" hidden>
+    <p class="eyebrow">Le concept</p>
+    <div class="section-head">
+      <h2>Qui sommes-nous</h2>
+      <p>Un petit comptoir de rue thaïlandais, pensé pour recréer à Paris l'énergie d'un stand de street food à Bangkok : rapide, parfumé, et entièrement fait maison.</p>
+    </div>
+
+    <div class="pres-grid">
+      <div>
+        <div class="card">
+          <h3><svg class="icon" style="color:var(--pink)"><use href="#ic-bowl"/></svg>&nbsp; Le lieu</h3>
+          <p>18&nbsp;m² au 9 rue Brey, dans le 17<sup>e</sup> arrondissement : une cuisine ouverte sur la salle, quelques tabourets au comptoir, des néons et du bois — un vrai coin de rue thaïlandaise transposé à Paris.</p>
+        </div>
+        <div class="card">
+          <h3><svg class="icon" style="color:var(--pink)"><use href="#ic-bag"/></svg>&nbsp; Sur place ou à emporter</h3>
+          <p>Quelques places au comptoir pour manger sur le pouce, ou un plat préparé minute à emporter pour une pause déjeuner ou un dîner rapide.</p>
+        </div>
+      </div>
+      <div class="card chef-card">
+        <div class="chef-avatar">JP</div>
+        <div>
+          <h3 style="margin-bottom:4px">Jariya Phuchum</h3>
+          <p style="font-size:.85rem;color:var(--text-faint);margin-bottom:10px">Cheffe &amp; fondatrice</p>
+          <p>Plus de 15&nbsp;ans passés sur les marchés parisiens à faire découvrir la cuisine thaïlandaise, traiteur indépendante depuis avril 2024, aujourd'hui derrière le comptoir de Thong Thai : des recettes traditionnelles préparées chaque jour avec des produits frais.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-head" style="margin-bottom:26px">
+      <h2 style="font-size:1.5rem">Nos engagements</h2>
+    </div>
+    <div class="engage-grid">
+      <div class="card engage-card">
+        <div class="icon-wrap"><svg class="icon"><use href="#ic-bowl"/></svg></div>
+        <h4>Cuisine authentique</h4>
+        <p>Recettes thaïlandaises traditionnelles, préparées chaque jour avec passion.</p>
+      </div>
+      <div class="card engage-card">
+        <div class="icon-wrap"><svg class="icon"><use href="#ic-leaf"/></svg></div>
+        <h4>Ingrédients de qualité</h4>
+        <p>Produits frais sélectionnés avec soin pour préserver saveurs et fraîcheur.</p>
+      </div>
+      <div class="card engage-card">
+        <div class="icon-wrap"><svg class="icon"><use href="#ic-shield"/></svg></div>
+        <h4>Hygiène &amp; sécurité</h4>
+        <p>Formation HACCP et respect strict des normes alimentaires.</p>
+      </div>
+      <div class="card engage-card">
+        <div class="icon-wrap"><svg class="icon"><use href="#ic-bag"/></svg></div>
+        <h4>Sur place ou à emporter</h4>
+        <p>Un comptoir convivial, ou une pause gourmande à emporter.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MENU ================= -->
+  <section id="menu" class="page" hidden>
+    <p class="eyebrow">La carte</p>
+    <div class="section-head">
+      <h2>Nos plats</h2>
+      <p>Cuisine thaïlandaise traditionnelle, préparée à la commande — 100&nbsp;% fait maison, du bouillon à la pâte de curry.</p>
+    </div>
+
+    <div class="board">
+      <div class="board-head">
+        <h3>5 plats à découvrir</h3>
+        <span>nos incontournables</span>
+      </div>
+      <div class="signature-grid">
+        <div class="dish">
+          <div class="dish-num">1</div>
+          <h4>Pad Thaï</h4>
+          <span class="thai">ผัดไทย</span>
+          <p>Nouilles de riz sautées, crevettes, tofu, œuf, pousses de soja, cacahuètes.</p>
+          <span class="chilis"><svg class="icon"><use href="#ic-chili"/></svg><svg class="icon off"><use href="#ic-chili"/></svg><svg class="icon off"><use href="#ic-chili"/></svg></span>
+          <span class="price">13&nbsp;€</span>
+        </div>
+        <div class="dish">
+          <div class="dish-num">2</div>
+          <h4>Khao Pad</h4>
+          <span class="thai">ข้าวผัด</span>
+          <p>Riz sauté thaï, œuf et légumes, au choix poulet ou crevettes.</p>
+          <span class="chilis"><svg class="icon off"><use href="#ic-chili"/></svg><svg class="icon off"><use href="#ic-chili"/></svg><svg class="icon off"><use href="#ic-chili"/></svg></span>
+          <span class="price">12&nbsp;€</span>
+        </div>
+        <div class="dish">
+          <div class="dish-num">3</div>
+          <h4>Curry Vert</h4>
+          <span class="thai">แกงเขียวหวาน</span>
+          <p>Poulet mijoté au lait de coco, curry vert thaï, légumes et basilic thaï.</p>
+          <span class="chilis"><svg class="icon"><use href="#ic-chili"/></svg><svg class="icon off"><use href="#ic-chili"/></svg><svg class="icon off"><use href="#ic-chili"/></svg></span>
+          <span class="price">13&nbsp;€</span>
+        </div>
+        <div class="dish">
+          <div class="dish-num">4</div>
+          <h4>Pad Kra Pao</h4>
+          <span class="thai">ผัดกะเพรา</span>
+          <p>Bœuf sauté épicé au basilic thaï, servi avec riz et œuf.</p>
+          <span class="chilis"><svg class="icon"><use href="#ic-chili"/></svg><svg class="icon"><use href="#ic-chili"/></svg><svg class="icon off"><use href="#ic-chili"/></svg></span>
+          <span class="price">13&nbsp;€</span>
+        </div>
+        <div class="dish">
+          <div class="dish-num">5</div>
+          <h4>Tom Yum Goong</h4>
+          <span class="thai">ต้มยำกุ้ง</span>
+          <p>Soupe de crevettes, citronnelle, galanga et champignons, bien relevée.</p>
+          <span class="chilis"><svg class="icon"><use href="#ic-chili"/></svg><svg class="icon"><use href="#ic-chili"/></svg><svg class="icon off"><use href="#ic-chili"/></svg></span>
+          <span class="price">14&nbsp;€</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="cat-block">
+      <h3>Autres plats</h3>
+      <div class="menu-row">
+        <div>
+          <span class="name">Bœuf sauté<span class="thai-sm">เนื้อผัด</span></span>
+          <p class="desc">Bœuf tendre sauté aux légumes croquants, sauce maison façon thaïlandaise.</p>
+        </div>
+        <span class="price">13&nbsp;€</span>
+      </div>
+      <div class="menu-row">
+        <div>
+          <span class="name">Crevettes sautées<span class="thai-sm">กุ้งผัด</span></span>
+          <p class="desc">Crevettes sautées aux légumes frais, ail et sauce maison légèrement épicée.</p>
+        </div>
+        <span class="price">14&nbsp;€</span>
+      </div>
+    </div>
+
+    <div class="cat-block">
+      <h3>Grillades</h3>
+      <div class="menu-row">
+        <div>
+          <span class="name">Brochettes de poulet marinées<span class="thai-sm">ไก่ย่าง</span></span>
+          <p class="desc">Poulet mariné aux épices thaïlandaises, grillé à la perfection, sauce cacahuète maison. (2 brochettes)</p>
+        </div>
+        <span class="price">6&nbsp;€</span>
+      </div>
+    </div>
+
+    <div class="cat-block">
+      <h3>Entrées &amp; accompagnements</h3>
+      <div class="menu-row">
+        <div>
+          <span class="name">Rouleaux de printemps frais<span class="thai-sm">ปอเปี๊ยะสด</span></span>
+          <p class="desc">Légumes, vermicelles et crevettes, sauce thaï sucrée. (3 pièces)</p>
+        </div>
+        <span class="price">5&nbsp;€</span>
+      </div>
+      <div class="menu-row">
+        <div>
+          <span class="name">Nems au poulet<span class="thai-sm">เปาะเปี๊ยะทอด</span></span>
+          <p class="desc">Nems croustillants garnis de poulet et de légumes, sauce nuoc-mâm. (4 pièces)</p>
+        </div>
+        <span class="price">5&nbsp;€</span>
+      </div>
+      <div class="menu-row">
+        <div>
+          <span class="name">Nems végétariens</span>
+          <p class="desc">Nems croustillants aux légumes variés, sauce nuoc-mâm. (4 pièces)</p>
+        </div>
+        <span class="price">5&nbsp;€</span>
+      </div>
+      <div class="menu-row">
+        <div>
+          <span class="name">Boulettes de poulet<span class="thai-sm">ลูกชิ้นไก่</span></span>
+          <p class="desc">Boulettes maison, tendres et savoureuses, sauce aigre-douce. (5 pièces)</p>
+        </div>
+        <span class="price">5&nbsp;€</span>
+      </div>
+    </div>
+
+    <div class="cat-block">
+      <h3>Boissons</h3>
+      <div class="menu-row">
+        <div><span class="name">Thé thaï glacé<span class="thai-sm">ชาไทย</span></span></div>
+        <span class="price">4&nbsp;€</span>
+      </div>
+      <div class="menu-row">
+        <div><span class="name">Eau minérale</span></div>
+        <span class="price">2&nbsp;€</span>
+      </div>
+    </div>
+
+    <div class="allergen-note">
+      <svg class="icon" style="color:var(--info)"><use href="#ic-info"/></svg>
+      <p>Tous nos plats sont préparés maison, à la commande. La liste des allergènes est disponible sur demande au comptoir. Prix susceptibles d'évoluer selon les saisons et les produits du marché.</p>
+    </div>
+  </section>
+
+  <!-- ================= TRAITEUR ================= -->
+  <section id="traiteur" class="page" hidden>
+    <p class="eyebrow">Vos événements</p>
+    <div class="section-head">
+      <h2>Traiteur pour vos soirées</h2>
+      <p>Thong Thai vous accompagne pour vos réceptions avec la même cuisine thaïlandaise faite maison que sur notre comptoir de la rue Brey — chez vous, dans vos bureaux, ou pour tout événement privé.</p>
+    </div>
+
+    <div class="traiteur-grid">
+      <div class="card">
+        <h3><svg class="icon"><use href="#ic-users"/></svg>Pour les particuliers</h3>
+        <p>Anniversaires, dîners entre amis, apéritifs dinatoires, réceptions familiales : nous composons avec vous une offre thaïe conviviale, à partager.</p>
+        <ul>
+          <li><svg class="icon"><use href="#ic-check"/></svg>Plateaux individuels ou buffet à partager</li>
+          <li><svg class="icon"><use href="#ic-check"/></svg>Pièces à picorer pour vos apéritifs</li>
+          <li><svg class="icon"><use href="#ic-check"/></svg>Quantités adaptées au nombre de convives</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><svg class="icon"><use href="#ic-building"/></svg>Pour les professionnels</h3>
+        <p>Réunions d'entreprise, séminaires, cocktails, lancements : des formules pensées pour être servies simplement, sans compromis sur la qualité.</p>
+        <ul>
+          <li><svg class="icon"><use href="#ic-check"/></svg>Plateaux repas individuels</li>
+          <li><svg class="icon"><use href="#ic-check"/></svg>Buffets et pièces cocktail pour vos événements</li>
+          <li><svg class="icon"><use href="#ic-check"/></svg>Formules sur devis, adaptées à votre budget</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section-head" style="margin-bottom:20px">
+      <h2 style="font-size:1.3rem">Pourquoi nous choisir</h2>
+    </div>
+    <div class="cred-row">
+      <div class="cred">
+        <svg class="icon"><use href="#ic-shield"/></svg>
+        <p>Formation HACCP</p>
+      </div>
+      <div class="cred">
+        <svg class="icon"><use href="#ic-truck"/></svg>
+        <p>Carte ambulante valide (jusqu'en 2029)</p>
+      </div>
+      <div class="cred">
+        <svg class="icon"><use href="#ic-briefcase"/></svg>
+        <p>Entreprise individuelle immatriculée</p>
+      </div>
+      <div class="cred">
+        <svg class="icon"><use href="#ic-star"/></svg>
+        <p>+15 ans sur les marchés parisiens</p>
+      </div>
+    </div>
+
+    <div class="cta-band">
+      <div>
+        <h3>Une soirée à préparer ?</h3>
+        <p>Parlez-nous de votre événement, nous revenons vers vous avec une proposition sur mesure.</p>
+      </div>
+      <a href="#commande" class="btn btn-pink">Demander un devis</a>
+    </div>
+  </section>
+
+  <!-- ================= COMMANDE TRAITEUR ================= -->
+  <section id="commande" class="page" hidden>
+    <p class="eyebrow">Devis traiteur</p>
+    <div class="section-head">
+      <h2>Formulaire de commande</h2>
+      <p>Décrivez-nous votre événement, nous vous répondons avec une proposition adaptée. Vous pouvez aussi consulter le détail de notre offre <a href="#traiteur" style="color:var(--green)">traiteur</a>.</p>
+    </div>
+
+    <div id="commande-form-wrap">
+      <form class="formcard card" id="commandeForm">
+        <div class="row-2">
+          <div class="field">
+            <label for="c-nom">Nom complet <span class="req">*</span></label>
+            <input type="text" id="c-nom" required autocomplete="name">
+          </div>
+          <div class="field">
+            <label for="c-societe">Société <span style="color:var(--text-faint)">(optionnel)</span></label>
+            <input type="text" id="c-societe" autocomplete="organization">
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="c-email">Email <span class="req">*</span></label>
+            <input type="email" id="c-email" required autocomplete="email">
+          </div>
+          <div class="field">
+            <label for="c-tel">Téléphone <span class="req">*</span></label>
+            <input type="tel" id="c-tel" required autocomplete="tel">
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Vous êtes <span class="req">*</span></label>
+          <div class="radio-group">
+            <label class="radio-pill"><input type="radio" name="type" value="Particulier" checked> Particulier</label>
+            <label class="radio-pill"><input type="radio" name="type" value="Professionnel"> Professionnel</label>
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="c-date">Date de l'événement</label>
+            <input type="date" id="c-date">
+          </div>
+          <div class="field">
+            <label for="c-convives">Nombre de convives</label>
+            <input type="number" id="c-convives" min="1" placeholder="Ex. 20">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="c-formule">Formule souhaitée</label>
+          <select id="c-formule">
+            <option value="">Sélectionner…</option>
+            <option>Plateaux individuels</option>
+            <option>Buffet à partager</option>
+            <option>Pièces cocktail</option>
+            <option>Sur mesure / à discuter</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="c-message">Précisions <span style="color:var(--text-faint)">(lieu, horaires, allergies, budget…)</span></label>
+          <textarea id="c-message" placeholder="Dites-nous en plus sur votre événement…"></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-pink" id="c-submit">
+          <svg class="icon"><use href="#ic-send"/></svg> Envoyer ma demande
+        </button>
+        <p class="form-msg" id="c-msg" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section id="contact" class="page" hidden>
+    <p class="eyebrow">À bientôt</p>
+    <div class="section-head">
+      <h2>Nous contacter</h2>
+      <p>Une question, une envie de commander pour un groupe, ou simplement nous dire bonjour — écrivez-nous.</p>
+    </div>
+
+    <div class="contact-grid">
+      <div>
+        <div class="card contact-card">
+          <h4><svg class="icon"><use href="#ic-pin"/></svg>Adresse</h4>
+          <p>Thong Thai<br>9 rue Brey<br>75017 Paris</p>
+          <a class="maplink" href="https://www.google.com/maps/search/?api=1&query=9+rue+Brey+75017+Paris" target="_blank" rel="noopener">Voir sur Google Maps →</a>
+        </div>
+        <div class="card contact-card">
+          <h4><svg class="icon"><use href="#ic-clock"/></svg>Horaires</h4>
+          <table class="hours-table">
+            <tr><td>Lundi – Samedi</td><td>11h30 – 14h30</td></tr>
+            <tr><td>Lundi – Samedi</td><td>18h30 – 22h00</td></tr>
+            <tr><td>Dimanche</td><td>Fermé</td></tr>
+          </table>
+        </div>
+        <div class="card contact-card">
+          <h4><svg class="icon"><use href="#ic-bag"/></svg>Sur place ou à emporter</h4>
+          <p>Quelques places au comptoir, ou votre plat préparé minute à emporter.</p>
+        </div>
+      </div>
+
+      <div id="contact-form-wrap">
+        <form class="formcard card" id="contactForm">
+          <div class="field">
+            <label for="m-nom">Nom <span class="req">*</span></label>
+            <input type="text" id="m-nom" required autocomplete="name">
+          </div>
+          <div class="field">
+            <label for="m-email">Email <span class="req">*</span></label>
+            <input type="email" id="m-email" required autocomplete="email">
+          </div>
+          <div class="field">
+            <label for="m-message">Message <span class="req">*</span></label>
+            <textarea id="m-message" required placeholder="Votre message…"></textarea>
+          </div>
+          <button type="submit" class="btn btn-pink" id="m-submit">
+            <svg class="icon"><use href="#ic-send"/></svg> Envoyer le message
+          </button>
+          <p class="form-msg" id="m-msg" role="status"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= BACK OFFICE (non listé dans le menu) ================= -->
+  <section id="backoffice" class="page" hidden>
+    <p class="eyebrow">Espace pro</p>
+    <div class="section-head">
+      <h2>Demandes reçues</h2>
+    </div>
+    <div class="bo-note">
+      <svg class="icon"><use href="#ic-info"/></svg>
+      <p>Cet espace est réservé à l'équipe Thong Thai : seules les personnes disposant d'un accès à la modification de cette page peuvent voir les demandes ci-dessous. Modifiez le statut ou ajoutez une note, les changements sont enregistrés automatiquement.</p>
+    </div>
+
+    <h3 style="font-size:1.1rem;color:var(--green);margin-bottom:14px">Commandes traiteur</h3>
+    <div class="table-wrap">
+      <table class="bo-table" id="bo-commandes-table">
+        <thead>
+          <tr>
+            <th>Reçu le</th><th>Contact</th><th>Événement</th><th>Formule</th><th>Message</th><th>Statut</th><th>Note interne</th><th></th>
+          </tr>
+        </thead>
+        <tbody id="bo-commandes-body"></tbody>
+      </table>
+      <p class="bo-empty" id="bo-commandes-empty">Chargement…</p>
+    </div>
+
+    <h3 style="font-size:1.1rem;color:var(--green);margin-bottom:14px">Messages de contact</h3>
+    <div class="table-wrap">
+      <table class="bo-table" id="bo-messages-table">
+        <thead>
+          <tr><th>Reçu le</th><th>Nom</th><th>Email</th><th>Message</th><th>Statut</th><th></th></tr>
+        </thead>
+        <tbody id="bo-messages-body"></tbody>
+      </table>
+      <p class="bo-empty" id="bo-messages-empty">Chargement…</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#accueil" class="brand"><span class="th">Thong</span><span class="ai">Thai</span></a>
+        <p>Thai street food faite maison, à Paris. 18m² de comptoir, de wok et de bonne humeur.</p>
+      </div>
+      <div>
+        <h5>Le site</h5>
+        <ul>
+          <li><a href="#presentation">Présentation</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#traiteur">Traiteur</a></li>
+          <li><a href="#commande">Commander</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Infos pratiques</h5>
+        <ul>
+          <li>9 rue Brey, 75017 Paris</li>
+          <li>Lun–Sam · 11h30–14h30 / 18h30–22h00</li>
+          <li><a href="#contact">Nous contacter</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> Thong Thai — tous droits réservés</span>
+      <a href="#backoffice">Espace pro</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var PAGES = ['accueil','presentation','menu','traiteur','commande','contact','backoffice'];
+
+  function render(){
+    var id = (location.hash || '#accueil').replace('#','');
+    if (PAGES.indexOf(id) === -1) id = 'accueil';
+    document.querySelectorAll('.page').forEach(function(p){ p.hidden = (p.id !== id); });
+    document.querySelectorAll('.nav-link').forEach(function(a){
+      a.setAttribute('aria-current', a.dataset.target === id ? 'page' : 'false');
+    });
+    window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange', render);
+  render();
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // ---------- db capability ----------
+  var dbReady = (function(){
+    try{
+      if (window.claude && typeof window.claude.use === 'function'){
+        return window.claude.use('db').catch(function(){ return null; });
+      }
+    }catch(e){}
+    return Promise.resolve(null);
+  })();
+
+  function fmtDate(iso){
+    try{
+      var d = new Date(iso);
+      return d.toLocaleDateString('fr-FR', {day:'2-digit',month:'2-digit',year:'numeric'}) + ' ' +
+             d.toLocaleTimeString('fr-FR', {hour:'2-digit',minute:'2-digit'});
+    }catch(e){ return iso || ''; }
+  }
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+
+  // ---------- Formulaire commande traiteur ----------
+  var commandeForm = document.getElementById('commandeForm');
+  var cMsg = document.getElementById('c-msg');
+  var cSubmit = document.getElementById('c-submit');
+
+  commandeForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    cMsg.className = 'form-msg';
+    cMsg.textContent = 'Envoi en cours…';
+    cSubmit.disabled = true;
+
+    var typeEl = commandeForm.querySelector('input[name="type"]:checked');
+    var data = {
+      nom: document.getElementById('c-nom').value.trim(),
+      societe: document.getElementById('c-societe').value.trim(),
+      email: document.getElementById('c-email').value.trim(),
+      telephone: document.getElementById('c-tel').value.trim(),
+      type: typeEl ? typeEl.value : 'Particulier',
+      dateEvenement: document.getElementById('c-date').value,
+      convives: document.getElementById('c-convives').value,
+      formule: document.getElementById('c-formule').value,
+      message: document.getElementById('c-message').value.trim(),
+      status: 'nouveau',
+      notesAdmin: '',
+      createdAt: new Date().toISOString()
+    };
+
+    dbReady.then(function(db){
+      if (!db){
+        cMsg.className = 'form-msg err';
+        cMsg.textContent = "Le service d'envoi est momentanément indisponible. Merci de nous écrire depuis la page Contact.";
+        cSubmit.disabled = false;
+        return;
+      }
+      return db.collection('commandes_traiteur').add(data).then(function(){
+        var wrap = document.getElementById('commande-form-wrap');
+        wrap.innerHTML = '';
+        var box = document.createElement('div');
+        box.className = 'card success-box';
+        box.innerHTML = '<svg class="icon"><use href="#ic-check"/></svg><h3>Demande envoyée !</h3><p>Merci ' + esc(data.nom.split(' ')[0] || '') + ', nous revenons vers vous très vite à ' + esc(data.email) + '.</p>';
+        var again = document.createElement('button');
+        again.className = 'btn btn-outline';
+        again.style.marginTop = '20px';
+        again.textContent = 'Envoyer une nouvelle demande';
+        again.addEventListener('click', function(){ location.reload(); });
+        box.appendChild(document.createElement('br'));
+        box.appendChild(again);
+        wrap.appendChild(box);
+      });
+    }).catch(function(){
+      cMsg.className = 'form-msg err';
+      cMsg.textContent = "Une erreur est survenue, merci de réessayer ou de nous écrire depuis la page Contact.";
+      cSubmit.disabled = false;
+    });
+  });
+
+  // ---------- Formulaire contact ----------
+  var contactForm = document.getElementById('contactForm');
+  var mMsg = document.getElementById('m-msg');
+  var mSubmit = document.getElementById('m-submit');
+
+  contactForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    mMsg.className = 'form-msg';
+    mMsg.textContent = 'Envoi en cours…';
+    mSubmit.disabled = true;
+
+    var data = {
+      nom: document.getElementById('m-nom').value.trim(),
+      email: document.getElementById('m-email').value.trim(),
+      message: document.getElementById('m-message').value.trim(),
+      status: 'nouveau',
+      createdAt: new Date().toISOString()
+    };
+
+    dbReady.then(function(db){
+      if (!db){
+        mMsg.className = 'form-msg err';
+        mMsg.textContent = "Le service d'envoi est momentanément indisponible pour le moment.";
+        mSubmit.disabled = false;
+        return;
+      }
+      return db.collection('messages_contact').add(data).then(function(){
+        var wrap = document.getElementById('contact-form-wrap');
+        wrap.innerHTML = '<div class="card success-box"><svg class="icon"><use href="#ic-check"/></svg><h3>Message envoyé</h3><p>Merci ' + esc(data.nom.split(' ')[0] || '') + ', nous vous répondons dès que possible.</p></div>';
+      });
+    }).catch(function(){
+      mMsg.className = 'form-msg err';
+      mMsg.textContent = 'Une erreur est survenue, merci de réessayer.';
+      mSubmit.disabled = false;
+    });
+  });
+
+  // ---------- Back office ----------
+  var STATUTS = {
+    nouveau: {label:'Nouveau', cls:'nouveau'},
+    contacte: {label:'Contacté', cls:'contacte'},
+    confirme: {label:'Confirmé', cls:'confirme'},
+    annule: {label:'Annulé', cls:'annule'}
+  };
+
+  function statusSelect(current, onChange){
+    var sel = document.createElement('select');
+    sel.className = 'bo-select';
+    Object.keys(STATUTS).forEach(function(k){
+      var opt = document.createElement('option');
+      opt.value = k; opt.textContent = STATUTS[k].label;
+      if (k === current) opt.selected = true;
+      sel.appendChild(opt);
+    });
+    sel.addEventListener('change', function(){ onChange(sel.value); });
+    return sel;
+  }
+
+  function renderCommandes(db){
+    var body = document.getElementById('bo-commandes-body');
+    var empty = document.getElementById('bo-commandes-empty');
+    db.collection('commandes_traiteur').orderBy('createdAt','desc').limit(200).onSnapshot(function(snap){
+      body.innerHTML = '';
+      if (snap.empty){
+        empty.textContent = 'Aucune demande pour le moment.';
+        empty.style.display = 'block';
+        return;
+      }
+      empty.style.display = 'none';
+      snap.docs.forEach(function(doc){
+        var d = doc.data();
+        var tr = document.createElement('tr');
+
+        var tdDate = document.createElement('td');
+        tdDate.textContent = fmtDate(d.createdAt);
+        tr.appendChild(tdDate);
+
+        var tdContact = document.createElement('td');
+        tdContact.innerHTML = '<strong>' + esc(d.nom) + '</strong>' + (d.societe ? ' — ' + esc(d.societe) : '') +
+          '<br><span style="color:var(--text-faint)">' + esc(d.email) + '<br>' + esc(d.telephone) + '</span>';
+        tr.appendChild(tdContact);
+
+        var tdEvt = document.createElement('td');
+        tdEvt.innerHTML = esc(d.type || '') + (d.dateEvenement ? '<br>' + esc(d.dateEvenement) : '') + (d.convives ? '<br>' + esc(d.convives) + ' pers.' : '');
+        tr.appendChild(tdEvt);
+
+        var tdFormule = document.createElement('td');
+        tdFormule.textContent = d.formule || '—';
+        tr.appendChild(tdFormule);
+
+        var tdMsg = document.createElement('td');
+        tdMsg.style.maxWidth = '220px';
+        tdMsg.textContent = d.message || '—';
+        tr.appendChild(tdMsg);
+
+        var tdStatus = document.createElement('td');
+        tdStatus.appendChild(statusSelect(d.status || 'nouveau', function(val){
+          db.collection('commandes_traiteur').doc(doc.id).update({status: val}).catch(function(){});
+        }));
+        tr.appendChild(tdStatus);
+
+        var tdNotes = document.createElement('td');
+        var ta = document.createElement('textarea');
+        ta.className = 'bo-notes';
+        ta.value = d.notesAdmin || '';
+        ta.placeholder = 'Note interne…';
+        var saveBtn = document.createElement('button');
+        saveBtn.className = 'bo-mini';
+        saveBtn.style.marginTop = '6px';
+        saveBtn.textContent = 'Enregistrer';
+        saveBtn.addEventListener('click', function(){
+          db.collection('commandes_traiteur').doc(doc.id).update({notesAdmin: ta.value}).then(function(){
+            saveBtn.textContent = 'Enregistré ✓';
+            setTimeout(function(){ saveBtn.textContent = 'Enregistrer'; }, 1500);
+          }).catch(function(){});
+        });
+        tdNotes.appendChild(ta);
+        tdNotes.appendChild(document.createElement('br'));
+        tdNotes.appendChild(saveBtn);
+        tr.appendChild(tdNotes);
+
+        var tdDel = document.createElement('td');
+        var delBtn = document.createElement('button');
+        delBtn.className = 'bo-mini';
+        delBtn.textContent = 'Supprimer';
+        delBtn.addEventListener('click', function(){
+          if (confirm('Supprimer définitivement cette demande ?')){
+            db.collection('commandes_traiteur').doc(doc.id).delete().catch(function(){});
+          }
+        });
+        tdDel.appendChild(delBtn);
+        tr.appendChild(tdDel);
+
+        body.appendChild(tr);
+      });
+    }, function(){
+      empty.textContent = 'Aucune donnée visible depuis cet accès.';
+      empty.style.display = 'block';
+    });
+  }
+
+  function renderMessages(db){
+    var body = document.getElementById('bo-messages-body');
+    var empty = document.getElementById('bo-messages-empty');
+    db.collection('messages_contact').orderBy('createdAt','desc').limit(200).onSnapshot(function(snap){
+      body.innerHTML = '';
+      if (snap.empty){
+        empty.textContent = 'Aucun message pour le moment.';
+        empty.style.display = 'block';
+        return;
+      }
+      empty.style.display = 'none';
+      snap.docs.forEach(function(doc){
+        var d = doc.data();
+        var tr = document.createElement('tr');
+
+        var tdDate = document.createElement('td'); tdDate.textContent = fmtDate(d.createdAt); tr.appendChild(tdDate);
+        var tdNom = document.createElement('td'); tdNom.textContent = d.nom || ''; tr.appendChild(tdNom);
+        var tdEmail = document.createElement('td'); tdEmail.textContent = d.email || ''; tr.appendChild(tdEmail);
+        var tdMsg = document.createElement('td'); tdMsg.style.maxWidth = '280px'; tdMsg.textContent = d.message || ''; tr.appendChild(tdMsg);
+
+        var tdStatus = document.createElement('td');
+        var pill = document.createElement('span');
+        var isTraite = d.status === 'traite';
+        pill.className = 'pill ' + (isTraite ? 'confirme' : 'nouveau');
+        pill.textContent = isTraite ? 'Traité' : 'Nouveau';
+        tdStatus.appendChild(pill);
+        tr.appendChild(tdStatus);
+
+        var tdAction = document.createElement('td');
+        var btn = document.createElement('button');
+        btn.className = 'bo-mini';
+        btn.textContent = isTraite ? 'Marquer nouveau' : 'Marquer traité';
+        btn.addEventListener('click', function(){
+          db.collection('messages_contact').doc(doc.id).update({status: isTraite ? 'nouveau' : 'traite'}).catch(function(){});
+        });
+        tdAction.appendChild(btn);
+        tr.appendChild(tdAction);
+
+        body.appendChild(tr);
+      });
+    }, function(){
+      empty.textContent = 'Aucune donnée visible depuis cet accès.';
+      empty.style.display = 'block';
+    });
+  }
+
+  dbReady.then(function(db){
+    if (!db) return;
+    renderCommandes(db);
+    renderMessages(db);
+  });
+})();
+</script>
